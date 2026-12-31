@@ -1,3 +1,4 @@
+mod event;
 mod model;
 
 use iced::widget::{Column, button, column, text};
