@@ -1,3 +1,5 @@
+mod model;
+
 use iced::widget::{Column, button, column, text};
 
 #[derive(Default)]
