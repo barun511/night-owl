@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-sqlx = { version = "0.9", features = [ "runtime-tokio", "tls-native-tls", "postgres"] }
+sqlx = { version = "0.9", features = [ "macros", "migrate", "runtime-tokio", "tls-native-tls", "postgres"] }
 tokio = { version = "1.54.1", features = ["full"] }
 
 [build-dependencies]
