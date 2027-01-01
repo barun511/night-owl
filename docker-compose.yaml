@@ -1,0 +1,13 @@
+services:
+  db:
+    build: db
+    env_file:
+      - .env
+    container_name: night_owl_db
+    healthcheck:
+      test: pg_isready -U $POSTGRES_USER -d $POSTGRES_DB
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    ports:
+      - 5433:5432
