@@ -2,6 +2,7 @@ use iced::{Element, Theme};
 
 use crate::event::AppEvent;
 use crate::model::{Chat, ChatMessage, sample_chats};
+use crate::ui;
 
 pub struct AppState {
     current_username: String,
@@ -58,6 +59,6 @@ impl AppState {
     }
 
     pub fn view(&self) -> Element<'_, AppEvent> {
-        iced::widget::text("Night Owl").into()
+        ui::sidebar::render(&self.chats, self.selected_chat_index)
     }
 }
