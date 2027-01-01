@@ -1,6 +1,7 @@
 mod event;
 mod model;
 mod state;
+mod ui;
 
 use state::AppState;
 
