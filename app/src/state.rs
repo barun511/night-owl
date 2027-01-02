@@ -1,3 +1,4 @@
+use iced::widget::{row, rule};
 use iced::{Element, Theme};
 
 use crate::event::AppEvent;
@@ -59,6 +60,13 @@ impl AppState {
     }
 
     pub fn view(&self) -> Element<'_, AppEvent> {
-        ui::sidebar::render(&self.chats, self.selected_chat_index)
+        let active_chat = self.chats.get(self.selected_chat_index);
+
+        row![
+            ui::sidebar::render(&self.chats, self.selected_chat_index),
+            rule::vertical(1),
+            ui::chat_panel::render(active_chat, &self.message_draft)
+        ]
+        .into()
     }
 }
