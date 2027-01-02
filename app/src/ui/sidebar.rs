@@ -4,7 +4,7 @@ use iced::{Element, Length};
 use crate::event::AppEvent;
 use crate::model::{Chat, ChatKind};
 
-pub fn render(chats: &[Chat], selected_chat_index: usize) -> Element<'_, AppEvent> {
+pub fn render(chats: &[Chat], selected_chat_index: Option<usize>) -> Element<'_, AppEvent> {
     let direct_message_buttons = render_chat_buttons(
         chats,
         selected_chat_index,
@@ -36,7 +36,7 @@ pub fn render(chats: &[Chat], selected_chat_index: usize) -> Element<'_, AppEven
 
 fn render_chat_buttons<'a>(
     chats: &'a [Chat],
-    selected_chat_index: usize,
+    selected_chat_index: Option<usize>,
     matches_kind: fn(&ChatKind) -> bool,
     name_prefix: &str,
 ) -> Element<'a, AppEvent> {
@@ -46,11 +46,19 @@ fn render_chat_buttons<'a>(
         .filter(|(_, chat)| matches_kind(&chat.kind))
         .map(|(chat_index, chat)| {
             let label = format!("{name_prefix} {}", chat.name);
+            let is_selected = selected_chat_index == Some(chat_index);
+
+            let on_click = if is_selected {
+                AppEvent::ChatUnselected
+            } else {
+                AppEvent::ChatSelected(chat_index)
+            };
+
             let chat_button = button(text(label).width(Length::Fill))
                 .width(Length::Fill)
-                .on_press(AppEvent::ChatSelected(chat_index));
+                .on_press(on_click);
 
-            if chat_index == selected_chat_index {
+            if is_selected {
                 chat_button.style(button::primary)
             } else {
                 chat_button.style(button::text)
