@@ -8,7 +8,7 @@ use crate::ui;
 pub struct AppState {
     current_username: String,
     chats: Vec<Chat>,
-    selected_chat_index: usize,
+    selected_chat_index: Option<usize>,
     message_draft: String,
 }
 
@@ -17,7 +17,7 @@ impl Default for AppState {
         Self {
             current_username: "You".into(),
             chats: sample_chats(),
-            selected_chat_index: 0,
+            selected_chat_index: None,
             message_draft: String::new(),
         }
     }
@@ -36,8 +36,11 @@ impl AppState {
         match event {
             AppEvent::ChatSelected(chat_index) => {
                 if chat_index < self.chats.len() {
-                    self.selected_chat_index = chat_index;
+                    self.selected_chat_index = Some(chat_index);
                 }
+            }
+            AppEvent::ChatUnselected => {
+                self.selected_chat_index = None;
             }
             AppEvent::MessageDraftChanged(new_draft) => {
                 self.message_draft = new_draft;
@@ -48,7 +51,10 @@ impl AppState {
                     return;
                 }
 
-                if let Some(active_chat) = self.chats.get_mut(self.selected_chat_index) {
+                if let Some(active_chat) = self
+                    .selected_chat_index
+                    .and_then(|index| self.chats.get_mut(index))
+                {
                     active_chat.messages.push(ChatMessage {
                         sender: self.current_username.clone(),
                         content: trimmed_content,
@@ -60,7 +66,9 @@ impl AppState {
     }
 
     pub fn view(&self) -> Element<'_, AppEvent> {
-        let active_chat = self.chats.get(self.selected_chat_index);
+        let active_chat = self
+            .selected_chat_index
+            .and_then(|index| self.chats.get(index));
 
         row![
             ui::sidebar::render(&self.chats, self.selected_chat_index),
